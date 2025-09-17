@@ -1,0 +1,48 @@
+[package]
+name = "composek"
+version = "0.1.0"
+edition = "2021"
+authors = ["Durable Programming Team"]
+license = "MIT"
+description = "A command-line tool for reading and setting values in Docker Compose YAML files"
+readme = "README.md"
+homepage = "https://github.com/durable/composek"
+repository = "https://github.com/durable/composek"
+keywords = ["docker", "compose", "yaml", "devops", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+clap = { version = "4.0", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+serde_json = "1.0"
+anyhow = "1.0"
+thiserror = "1.0"
+regex = "1.10"
+glob = "0.3"
+indexmap = { version = "2.0", features = ["serde"] }
+handlebars = "4.0"
+
+[dev-dependencies]
+assert_approx_eq = "1.1"
+tempfile = "3.0"
+pretty_assertions = "1.0"
+
+[package.metadata.deb]
+maintainer = "Durable Programming Team"
+copyright = "2024, Durable Programming Team"
+license-file = ["LICENSE.md", "4"]
+extended-description = """\
+A command-line tool for reading and setting values in Docker Compose YAML files,
+built with care for those who need steady, trustworthy tools in their daily work."""
+depends = ""
+section = "devel"
+priority = "optional"
+assets = [
+    ["target/release/composek", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/composek/README", "644"],
+]
+
+[[bin]]
+name = "composek"
+path = "src/main.rs"
